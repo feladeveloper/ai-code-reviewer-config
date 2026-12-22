@@ -31,7 +31,7 @@ This document defines the **mandatory rules** enforced by the AI-powered code re
 - **XSS prevention**: Escape HTML outputs in web applications.
 
 ### 2.2 Authentication & Authorization
-- **Password hashing**: Use bcrypt with at least 10 rounds.
+- **Password hashing**: Use Argon2id (e.g. Node's built-in `crypto.argon2`) with a unique random salt per password and a pepper: a secret key kept outside the database (environment variable or secrets manager) and mixed into every hash. Never store the pepper in the database or in source code.
 - **JWT validation**: Verify signatures and expiration times.
 - **Role-based access control (RBAC)**: Enforce permissions explicitly (no hardcoded roles).
 
